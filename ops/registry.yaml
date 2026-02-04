@@ -1,0 +1,126 @@
+# ops/registry.yaml — Single machine-readable control panel
+# Claude-Code reads this file for all automation
+# Version: 1.0.1
+# Last updated: 2026-02-04
+# Status: CHECKPOINT_1+ (Auth Bundle complete)
+
+workspace:
+  slug: ryis
+  bundle_id: ai.ryis.app
+
+environments:
+  - name: dev
+    supabase_ref: "etkbrpvuhkdijddluwht"
+    supabase_url: "https://etkbrpvuhkdijddluwht.supabase.co"
+    eas_channel: dev
+  - name: prd
+    supabase_ref: "tzevcbzkhgkzjnwmpmeu"
+    supabase_url: "https://tzevcbzkhgkzjnwmpmeu.supabase.co"
+    eas_channel: production
+
+github:
+  org: "ryis2026"
+  repo: ryis-app
+  environments:
+    - dev
+    - prd
+
+expo:
+  project_id: "<PENDING>"
+  owner: "ryis"
+  channels:
+    - dev
+    - preview
+    - production
+
+notion:
+  root_page_id: "<PENDING>"
+  databases:
+    decisions: "<PENDING>"      # OPS.Decisions
+    runbook: "<PENDING>"        # OPS.Runbook
+    registry: "<PENDING>"       # OPS.Registry
+    migration_log: "<PENDING>"  # ENG.MigrationLog
+    poa: "<PENDING>"            # PRD.POA
+
+branching:
+  main: production
+  dev: integration
+  release_prefix: "release/"
+  hotfix_prefix: "hotfix/"
+
+tagging:
+  app_pattern: "app-v{MAJOR}.{MINOR}.{PATCH}"
+  db_pattern: "db-v{YYYYMMDD}.{NN}"
+
+native_modules:
+  prefix: "ryis-"
+  modules:
+    - ryis-camera
+    - ryis-pose
+    - ryis-ml
+    - ryis-overlay
+
+compliance:
+  ds013_enabled: true
+  regression_tests: 18
+  age_tiers:
+    - BLOCKED        # <13
+    - MINOR_RESTRICTED  # 13-15
+    - MINOR_STANDARD    # 16-17
+    - ADULT             # 18+
+
+personas:
+  count: 9
+  ids:
+    - P-002
+    - P-003
+    - P-004
+    - P-005
+    - P-006
+    - P-007
+    - P-008
+    - P-009
+    - P-010
+
+alignment_revisions:
+  - id: REV-001
+    summary: "9 personas in v1.0 (P-002 through P-010, including Creator)"
+  - id: REV-002
+    summary: "NO guardian gate for public profile viewing (13-15 MINOR_RESTRICTED)"
+  - id: REV-003
+    summary: "Same contact approval for 16-17 as 13-15, plus NIL/prizes unlocked"
+  - id: REV-004
+    summary: "Guardian linking supports MULTIPLE PATHS (invite link, QR, manual entry)"
+  - id: REV-005
+    summary: "Opportunistic consent model (link + consent in single action)"
+  - id: REV-006
+    summary: "Full date_of_birth storage, NOT birth_year only"
+  - id: REV-007
+    summary: "RLS-based profile access, NOT REVOKE"
+  - id: REV-008
+    summary: "Launch checklist, NOT feature gate for compliance"
+  - id: REV-009
+    summary: "18 continuous regression tests (T-001 through T-018)"
+
+checkpoints:
+  current: 1
+  log:
+    - checkpoint: 0
+      status: completed
+      completed_at: "2026-02-04"
+      description: "Contract + registry approved"
+    - checkpoint: 1
+      status: pending
+      description: "GitHub repo created + protections enabled"
+    - checkpoint: 2
+      status: pending
+      description: "Supabase projects created + CLI linked"
+    - checkpoint: 3
+      status: pending
+      description: "EAS initialized + channels/profiles locked"
+    - checkpoint: 4
+      status: pending
+      description: "Notion DBs created + integration scoped"
+    - checkpoint: 5
+      status: pending
+      description: "End-to-end acceptance tests pass"
