@@ -26,7 +26,7 @@ github:
     - prd
 
 expo:
-  project_id: "<PENDING>"
+  project_id: "be4256d7-0b79-4dba-b858-d49f86e3094f"
   owner: "ryis"
   channels:
     - dev
@@ -103,20 +103,23 @@ alignment_revisions:
     summary: "18 continuous regression tests (T-001 through T-018)"
 
 checkpoints:
-  current: 1
+  current: 3
   log:
     - checkpoint: 0
       status: completed
       completed_at: "2026-02-04"
       description: "Contract + registry approved"
     - checkpoint: 1
-      status: pending
+      status: completed
+      completed_at: "2026-02-04"
       description: "GitHub repo created + protections enabled"
     - checkpoint: 2
-      status: pending
+      status: completed
+      completed_at: "2026-02-04"
       description: "Supabase projects created + CLI linked"
     - checkpoint: 3
-      status: pending
+      status: completed
+      completed_at: "2026-02-04"
       description: "EAS initialized + channels/profiles locked"
     - checkpoint: 4
       status: pending
