@@ -1,8 +1,8 @@
 # ops/registry.yaml — Single machine-readable control panel
 # Claude-Code reads this file for all automation
-# Version: 1.0.1
+# Version: 1.1.0
 # Last updated: 2026-02-04
-# Status: CHECKPOINT_1+ (Auth Bundle complete)
+# Status: ALL CHECKPOINTS COMPLETE (0-5)
 
 workspace:
   slug: ryis
@@ -34,13 +34,13 @@ expo:
     - production
 
 notion:
-  root_page_id: "<PENDING>"
+  root_page_id: "2fd246ae2dc780e9889cf3b571724131"
   databases:
-    decisions: "<PENDING>"      # OPS.Decisions
-    runbook: "<PENDING>"        # OPS.Runbook
-    registry: "<PENDING>"       # OPS.Registry
-    migration_log: "<PENDING>"  # ENG.MigrationLog
-    poa: "<PENDING>"            # PRD.POA
+    decisions: "2fe246ae2dc78174a87fca80ac308052"      # OPS.Decisions
+    runbook: "2fe246ae2dc7816eab69f40a35fafe5c"        # OPS.Runbook
+    registry: "2fe246ae2dc7819eaad3d8d245f862a3"       # OPS.Registry
+    migration_log: "2fe246ae2dc78176bd57c40391e3b366"  # ENG.MigrationLog
+    poa: "2fe246ae2dc781bcabafd9da4b99fb48"            # PRD.POA
 
 branching:
   main: production
@@ -103,7 +103,7 @@ alignment_revisions:
     summary: "18 continuous regression tests (T-001 through T-018)"
 
 checkpoints:
-  current: 3
+  current: 5
   log:
     - checkpoint: 0
       status: completed
@@ -122,8 +122,10 @@ checkpoints:
       completed_at: "2026-02-04"
       description: "EAS initialized + channels/profiles locked"
     - checkpoint: 4
-      status: pending
+      status: completed
+      completed_at: "2026-02-04"
       description: "Notion DBs created + integration scoped"
     - checkpoint: 5
-      status: pending
+      status: completed
+      completed_at: "2026-02-04"
       description: "End-to-end acceptance tests pass"
