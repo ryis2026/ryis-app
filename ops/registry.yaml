@@ -1,8 +1,8 @@
 # ops/registry.yaml — Single machine-readable control panel
 # Claude-Code reads this file for all automation
-# Version: 1.1.0
-# Last updated: 2026-02-04
-# Status: ALL CHECKPOINTS COMPLETE (0-5)
+# Version: 1.2.0
+# Last updated: 2026-02-05
+# Status: PHASE 0 EXPANSION COMPLETE (14 product DBs added)
 
 workspace:
   slug: ryis
@@ -36,11 +36,27 @@ expo:
 notion:
   root_page_id: "2fd246ae2dc780e9889cf3b571724131"
   databases:
+    # Ops Layer (existing)
     decisions: "2fe246ae2dc78174a87fca80ac308052"      # OPS.Decisions
     runbook: "2fe246ae2dc7816eab69f40a35fafe5c"        # OPS.Runbook
     registry: "2fe246ae2dc7819eaad3d8d245f862a3"       # OPS.Registry
     migration_log: "2fe246ae2dc78176bd57c40391e3b366"  # ENG.MigrationLog
     poa: "2fe246ae2dc781bcabafd9da4b99fb48"            # PRD.POA
+    # Product Layer (Phase 0 Expansion)
+    vision_canon: "2fe246ae2dc781528bb3c06e82c42be2"           # Vision.Canon
+    requirements: "2fe246ae2dc781ada426eb9794e41f81"           # Product.Requirements
+    personas: "2fe246ae2dc78137a499dbef24b44efd"               # Personas.Registry
+    screens: "2fe246ae2dc781339a6bd57dc191136e"                # Screens.Inventory
+    flows: "2fe246ae2dc78143a14fdb258fafd2f8"                  # Flows.Registry
+    stories: "2fe246ae2dc781058faddf5ce97e7d88"                # Stories.Backlog
+    gamification: "2fe246ae2dc781349af6f3c5569da16a"           # Gamification.Systems
+    data_model: "2fe246ae2dc78121ae10f5d65e91005c"             # DataModel.Entities
+    events: "2fe246ae2dc781abaa02da14497f8367"                 # Events.Analytics
+    compliance: "2fe246ae2dc781b1afffc7383ad5bb5d"             # Compliance.Requirements
+    risks: "2fe246ae2dc78156b6e2e595a9831b73"                  # Risks.Register
+    experiments: "2fe246ae2dc781ed9f2fd998ce39eab0"            # Experiments.Backlog
+    roadmap: "2fe246ae2dc781bcb509fc6eb3ffcfc0"                # Roadmap.Milestones
+    build_packet: "2fe246ae2dc7818bbe9aef0a3939019e"           # BuildPacket.Modules
 
 branching:
   main: production
